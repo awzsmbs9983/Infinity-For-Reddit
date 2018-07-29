@@ -11,18 +11,17 @@ import android.widget.TextView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestManager;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
 class SubscribedSubredditRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    Context mContext;
-    ArrayList<SubredditData> mSubredditData;
-    RequestManager glide;
+    private Context mContext;
+    private List<SubscribedSubredditData> mSubscribedSubredditData;
+    private RequestManager glide;
 
-    SubscribedSubredditRecyclerViewAdapter(Context context, ArrayList<SubredditData> subredditData) {
+    SubscribedSubredditRecyclerViewAdapter(Context context) {
         mContext = context;
-        mSubredditData = subredditData;
         glide = Glide.with(context);
     }
 
@@ -34,17 +33,20 @@ class SubscribedSubredditRecyclerViewAdapter extends RecyclerView.Adapter<Recycl
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder viewHolder, int i) {
-        if(!mSubredditData.get(i).getIconUrl().equals("")) {
-            glide.load(mSubredditData.get(i).getIconUrl()).into(((SubredditViewHolder) viewHolder).iconCircleImageView);
+        if(!mSubscribedSubredditData.get(i).getIconUrl().equals("")) {
+            glide.load(mSubscribedSubredditData.get(i).getIconUrl()).into(((SubredditViewHolder) viewHolder).iconCircleImageView);
         } else {
             glide.load(R.drawable.subreddit_default_icon).into(((SubredditViewHolder) viewHolder).iconCircleImageView);
         }
-        ((SubredditViewHolder) viewHolder).subredditNameTextView.setText(mSubredditData.get(i).getName());
+        ((SubredditViewHolder) viewHolder).subredditNameTextView.setText(mSubscribedSubredditData.get(i).getName());
     }
 
     @Override
     public int getItemCount() {
-        return mSubredditData.size();
+        if(mSubscribedSubredditData != null) {
+            return mSubscribedSubredditData.size();
+        }
+        return 0;
     }
 
     @Override
@@ -52,9 +54,15 @@ class SubscribedSubredditRecyclerViewAdapter extends RecyclerView.Adapter<Recycl
         glide.clear(((SubredditViewHolder) holder).iconCircleImageView);
     }
 
+    void setSubscribedSubreddits(List<SubscribedSubredditData> subscribedSubreddits){
+        mSubscribedSubredditData = subscribedSubreddits;
+        notifyDataSetChanged();
+    }
+
+
     private class SubredditViewHolder extends RecyclerView.ViewHolder {
-        private CircleImageView iconCircleImageView;
-        private TextView subredditNameTextView;
+        private final CircleImageView iconCircleImageView;
+        private final TextView subredditNameTextView;
 
         public SubredditViewHolder(View itemView) {
             super(itemView);
