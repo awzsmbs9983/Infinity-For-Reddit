@@ -115,9 +115,11 @@ class CommentMultiLevelRecyclerViewAdapter extends MultiLevelAdapter {
                             @Override
                             public void onFetchCommentSuccess(String response) {
                                 ParseComment.parseComment(response, new ArrayList<CommentData>(),
-                                        locale, false, commentItem.getDepth(), new ParseComment.ParseCommentListener() {
+                                        locale, false, commentItem.getDepth(), 1,
+                                        new ParseComment.ParseCommentListener() {
                                             @Override
-                                            public void onParseCommentSuccess(List<?> commentData, int moreCommentCount) {
+                                            public void onParseCommentSuccess(List<?> commentData,
+                                                                              String parentId, String commaSeparatedChildren) {
                                                 commentItem.addChildren((List<RecyclerViewItem>) commentData);
                                                 ((CommentViewHolder) holder).loadMoreCommentsProgressBar
                                                         .setVisibility(View.GONE);
@@ -127,7 +129,7 @@ class CommentMultiLevelRecyclerViewAdapter extends MultiLevelAdapter {
                                             }
 
                                             @Override
-                                            public void onParseCommentFail() {
+                                            public void onParseCommentFailed() {
                                                 ((CommentViewHolder) holder).loadMoreCommentsProgressBar
                                                         .setVisibility(View.GONE);
                                             }
