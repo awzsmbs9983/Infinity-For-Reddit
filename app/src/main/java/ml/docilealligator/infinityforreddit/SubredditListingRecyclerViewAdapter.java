@@ -228,6 +228,4 @@ public class SubredditListingRecyclerViewAdapter extends PagedListAdapter<Subred
             ((DataViewHolder) holder).subscribeButton.setVisibility(View.GONE);
         }
     }
-
-
 }
