@@ -44,7 +44,7 @@ public class PostTextActivity extends AppCompatActivity {
 
     private static final int SUBREDDIT_SELECTION_REQUEST_CODE = 0;
 
-    @BindView(R.id.coordinator_layout_post_detail_activity) CoordinatorLayout coordinatorLayout;
+    @BindView(R.id.coordinator_layout_post_text_activity) CoordinatorLayout coordinatorLayout;
     @BindView(R.id.subreddit_icon_gif_image_view_post_text_activity) GifImageView iconGifImageView;
     @BindView(R.id.subreddit_name_text_view_post_text_activity) TextView subreditNameTextView;
     @BindView(R.id.rules_button_post_text_activity) Button rulesButton;
@@ -156,9 +156,9 @@ public class PostTextActivity extends AppCompatActivity {
                     subredditName = subreditNameTextView.getText().toString();
                 }
 
-                SubmitPost.submitPostText(mOauthRetrofit, sharedPreferences, mLocale, subredditName,
+                SubmitPost.submitTextOrLinkPost(mOauthRetrofit, sharedPreferences, mLocale, subredditName,
                         titleEditText.getText().toString(), contentEditText.getText().toString(),
-                        false, new SubmitPost.SubmitPostListener() {
+                        false, RedditUtils.KIND_SELF, new SubmitPost.SubmitPostListener() {
                             @Override
                             public void submitSuccessful(Post post) {
                                 Intent intent = new Intent(PostTextActivity.this, ViewPostDetailActivity.class);
