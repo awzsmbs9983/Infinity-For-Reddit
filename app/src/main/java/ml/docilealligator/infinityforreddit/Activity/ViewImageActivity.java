@@ -59,7 +59,6 @@ import ml.docilealligator.infinityforreddit.TitleFontStyle;
 
 public class ViewImageActivity extends AppCompatActivity {
 
-    public static final String TITLE_KEY = "TK";
     public static final String IMAGE_URL_KEY = "IUK";
     public static final String FILE_NAME_KEY = "FNK";
     private static final int PERMISSION_REQUEST_WRITE_EXTERNAL_STORAGE = 0;
@@ -113,7 +112,7 @@ public class ViewImageActivity extends AppCompatActivity {
 
         Intent intent = getIntent();
         mImageUrl = intent.getStringExtra(IMAGE_URL_KEY);
-        mImageFileName = intent.getStringExtra(FILE_NAME_KEY) + ".jpg";
+        mImageFileName = intent.getStringExtra(FILE_NAME_KEY);
 
         mLoadErrorLinearLayout.setOnClickListener(view -> {
             if (!isSwiping) {
@@ -382,10 +381,10 @@ public class ViewImageActivity extends AppCompatActivity {
                                 PERMISSION_REQUEST_WRITE_EXTERNAL_STORAGE);
                     } else {
                         // Permission has already been granted
-                        saveImage();
+                        download();
                     }
                 } else {
-                    saveImage();
+                    download();
                 }
 
                 return true;
@@ -408,13 +407,13 @@ public class ViewImageActivity extends AppCompatActivity {
             if (grantResults[0] == PackageManager.PERMISSION_DENIED) {
                 Toast.makeText(this, R.string.no_storage_permission, Toast.LENGTH_SHORT).show();
             } else if (grantResults[0] == PackageManager.PERMISSION_GRANTED && isDownloading) {
-                saveImage();
+                download();
             }
             isDownloading = false;
         }
     }
 
-    private void saveImage() {
+    private void download() {
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(mImageUrl));
         request.setTitle(mImageFileName);
 
