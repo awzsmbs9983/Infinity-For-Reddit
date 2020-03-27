@@ -76,8 +76,8 @@ public class ViewSidebarActivity extends BaseActivity {
     SharedPreferences mSharedPreferences;
     @Inject
     CustomThemeWrapper mCustomThemeWrapper;
+    public SubredditViewModel mSubredditViewModel;
     private String subredditName;
-    private SubredditViewModel mSubredditViewModel;
     private int markdownColor;
 
     @Override
