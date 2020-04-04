@@ -108,7 +108,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="16dp"
-                android:text="@string/select_subreddit"
+                android:text="@string/select_subreddits"
                 android:textSize="?attr/font_default"
                 android:textColor="?attr/primaryTextColor"
                 android:clickable="true"
@@ -118,6 +118,5 @@
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
-
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

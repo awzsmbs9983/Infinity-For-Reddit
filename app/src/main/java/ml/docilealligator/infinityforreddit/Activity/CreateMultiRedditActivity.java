@@ -35,7 +35,6 @@ import ml.docilealligator.infinityforreddit.MultiReddit.CreateMultiReddit;
 import ml.docilealligator.infinityforreddit.MultiReddit.MultiRedditJSONModel;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.RedditDataRoomDatabase;
-import ml.docilealligator.infinityforreddit.SubredditWithSelection;
 import retrofit2.Retrofit;
 
 public class CreateMultiRedditActivity extends BaseActivity {
@@ -44,8 +43,7 @@ public class CreateMultiRedditActivity extends BaseActivity {
     private static final String NULL_ACCESS_TOKEN_STATE = "NATS";
     private static final String ACCESS_TOKEN_STATE = "ATS";
     private static final String ACCOUNT_NAME_STATE = "ANS";
-    private static final String SELECTED_SUBSCRIBED_SUBREDDITS_STATE = "SSSS";
-    private static final String SELECTED_OTHER_SUBREDDITS_STATE = "SOSS";
+    private static final String SELECTED_SUBREDDITS_STATE = "SSS";
     @BindView(R.id.coordinator_layout_create_multi_reddit_activity)
     CoordinatorLayout coordinatorLayout;
     @BindView(R.id.appbar_layout_create_multi_reddit_activity)
@@ -81,8 +79,7 @@ public class CreateMultiRedditActivity extends BaseActivity {
     private boolean mNullAccessToken = false;
     private String mAccessToken;
     private String mAccountName;
-    private ArrayList<SubredditWithSelection> mSelectedSubscribedSubreddits;
-    private ArrayList<SubredditWithSelection> mSelectedOtherSubreddits;
+    private ArrayList<String> mSubreddits;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -105,8 +102,7 @@ public class CreateMultiRedditActivity extends BaseActivity {
             mNullAccessToken = savedInstanceState.getBoolean(NULL_ACCESS_TOKEN_STATE);
             mAccessToken = savedInstanceState.getString(ACCESS_TOKEN_STATE);
             mAccountName = savedInstanceState.getString(ACCOUNT_NAME_STATE);
-            mSelectedSubscribedSubreddits = savedInstanceState.getParcelableArrayList(SELECTED_SUBSCRIBED_SUBREDDITS_STATE);
-            mSelectedOtherSubreddits = savedInstanceState.getParcelableArrayList(SELECTED_OTHER_SUBREDDITS_STATE);
+            mSubreddits = savedInstanceState.getStringArrayList(SELECTED_SUBREDDITS_STATE);
 
             if (!mNullAccessToken && mAccountName == null) {
                 getCurrentAccountAndBindView();
@@ -114,8 +110,7 @@ public class CreateMultiRedditActivity extends BaseActivity {
                 bindView();
             }
         } else {
-            mSelectedSubscribedSubreddits = new ArrayList<>();
-            mSelectedOtherSubreddits = new ArrayList<>();
+            mSubreddits = new ArrayList<>();
             getCurrentAccountAndBindView();
         }
     }
@@ -136,11 +131,8 @@ public class CreateMultiRedditActivity extends BaseActivity {
 
     private void bindView() {
         selectSubredditTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(CreateMultiRedditActivity.this, SubredditMultiselectionActivity.class);
-            intent.putParcelableArrayListExtra(SubredditMultiselectionActivity.EXTRA_SELECTED_SUBSCRIBED_SUBREDDITS,
-                    mSelectedSubscribedSubreddits);
-            intent.putParcelableArrayListExtra(SubredditMultiselectionActivity.EXTRA_SELECTED_OTHER_SUBREDDITS,
-                    mSelectedOtherSubreddits);
+            Intent intent = new Intent(CreateMultiRedditActivity.this, SelectedSubredditsActivity.class);
+            intent.putStringArrayListExtra(SelectedSubredditsActivity.EXTRA_SELECTED_SUBREDDITS, mSubreddits);
             startActivityForResult(intent, SUBREDDIT_SELECTION_REQUEST_CODE);
         });
     }
@@ -158,7 +150,7 @@ public class CreateMultiRedditActivity extends BaseActivity {
             case android.R.id.home:
                 finish();
                 return true;
-            case R.id.action_create_create_multi_reddit_activity:
+            case R.id.action_save_create_multi_reddit_activity:
                 if (mAccountName == null || mAccessToken == null) {
                     Snackbar.make(coordinatorLayout, R.string.something_went_wrong, Snackbar.LENGTH_SHORT).show();
                     return true;
@@ -168,11 +160,8 @@ public class CreateMultiRedditActivity extends BaseActivity {
                     return true;
                 }
 
-                ArrayList<SubredditWithSelection> allSelectedSubreddits = new ArrayList<>();
-                allSelectedSubreddits.addAll(mSelectedSubscribedSubreddits);
-                allSelectedSubreddits.addAll(mSelectedOtherSubreddits);
                 String jsonModel = new MultiRedditJSONModel(nameEditText.getText().toString(), descriptionEditText.getText().toString(),
-                        visibilitySwitch.isChecked(), allSelectedSubreddits).createJSONModel();
+                        visibilitySwitch.isChecked(), mSubreddits).createJSONModel();
                 CreateMultiReddit.createMultiReddit(mOauthRetrofit, mRedditDataRoomDatabase, mAccessToken,
                         "/user/" + mAccountName + "/m/" + nameEditText.getText().toString(),
                         jsonModel, new CreateMultiReddit.CreateMultiRedditListener() {
@@ -199,26 +188,8 @@ public class CreateMultiRedditActivity extends BaseActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == SUBREDDIT_SELECTION_REQUEST_CODE && resultCode == RESULT_OK) {
             if (data != null) {
-                if (mSelectedSubscribedSubreddits == null) {
-                    mSelectedSubscribedSubreddits = new ArrayList<>();
-                }
-                if (mSelectedOtherSubreddits == null) {
-                    mSelectedOtherSubreddits = new ArrayList<>();
-                }
-                ArrayList<SubredditWithSelection> selectedSubscribedSubreddits = data.getParcelableArrayListExtra(
-                        SubredditMultiselectionActivity.EXTRA_RETURN_SELECTED_SUBSCRIBED_SUBREDDITS);
-                ArrayList<SubredditWithSelection> selectedOtherSubreddits = data.getParcelableArrayListExtra(
-                        SubredditMultiselectionActivity.EXTRA_RETURN_SUBSCRIBED_OTHER_SUBREDDITS);
-                if (selectedSubscribedSubreddits != null) {
-                    mSelectedSubscribedSubreddits.clear();
-                    mSelectedSubscribedSubreddits.addAll(selectedSubscribedSubreddits);
-                }
-                if (selectedOtherSubreddits != null) {
-                    mSelectedOtherSubreddits.clear();
-                    mSelectedOtherSubreddits.addAll(selectedOtherSubreddits);
-                }
-
-                descriptionEditText.setText(mSelectedSubscribedSubreddits.toString() + mSelectedOtherSubreddits.toString());
+                mSubreddits = data.getStringArrayListExtra(
+                        SubredditMultiselectionActivity.EXTRA_RETURN_SELECTED_SUBREDDITS);
             }
         }
     }
@@ -229,8 +200,7 @@ public class CreateMultiRedditActivity extends BaseActivity {
         outState.putBoolean(NULL_ACCESS_TOKEN_STATE, mNullAccessToken);
         outState.putString(ACCESS_TOKEN_STATE, mAccessToken);
         outState.putString(ACCOUNT_NAME_STATE, mAccountName);
-        outState.putParcelableArrayList(SELECTED_SUBSCRIBED_SUBREDDITS_STATE, mSelectedSubscribedSubreddits);
-        outState.putParcelableArrayList(SELECTED_OTHER_SUBREDDITS_STATE, mSelectedOtherSubreddits);
+        outState.putStringArrayList(SELECTED_SUBREDDITS_STATE, mSubreddits);
     }
 
     @Override
