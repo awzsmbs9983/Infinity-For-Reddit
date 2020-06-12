@@ -31,6 +31,7 @@ public class FetchRemovedComment {
 
                     @Override
                     public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
+                        t.printStackTrace();
                         listener.fetchFailed();
                     }
                 });
