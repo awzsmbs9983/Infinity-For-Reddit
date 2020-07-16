@@ -139,14 +139,14 @@ public class ViewImgurImageFragment extends Fragment {
 
     @Override
     public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
-        inflater.inflate(R.menu.view_imgur_image_fragments, menu);
+        inflater.inflate(R.menu.view_imgur_image_fragment, menu);
         super.onCreateOptionsMenu(menu, inflater);
     }
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         switch (item.getItemId()) {
-            case R.id.action_download_view_imgur_image_fragments:
+            case R.id.action_download_view_imgur_image_fragment:
                 if (isDownloading) {
                     return false;
                 }
@@ -172,7 +172,7 @@ public class ViewImgurImageFragment extends Fragment {
                 }
 
                 return true;
-            case R.id.action_share_view_imgur_image_fragments:
+            case R.id.action_share_view_imgur_image_fragment:
                 glide.asBitmap().load(imgurMedia.getLink()).into(new CustomTarget<Bitmap>() {
 
                     @Override
@@ -212,7 +212,7 @@ public class ViewImgurImageFragment extends Fragment {
                     }
                 });
                 return true;
-            case R.id.action_set_wallpaper_view_imgur_image_fragments:
+            case R.id.action_set_wallpaper_view_imgur_image_fragment:
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                     SetAsWallpaperBottomSheetFragment setAsWallpaperBottomSheetFragment = new SetAsWallpaperBottomSheetFragment();
                     Bundle bundle = new Bundle();
