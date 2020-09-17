@@ -22,10 +22,11 @@
         android:layout_height="24dp"
         android:layout_gravity="center_vertical|end"
         android:layout_marginStart="32dp"
-        android:src="@drawable/ic_outline_edit_24px"
+        android:src="@drawable/ic_edit_24dp"
         android:visibility="gone"
         app:tint="?attr/primaryTextColor"
         android:background="?actionBarItemBackground"
         android:clickable="true"
         android:focusable="true" />
+
 </LinearLayout>
