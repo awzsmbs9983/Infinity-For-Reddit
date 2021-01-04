@@ -43,7 +43,7 @@ public class SearchSubredditsResultActivity extends BaseActivity implements Acti
 
     static final String EXTRA_QUERY = "EQ";
     static final String EXTRA_RETURN_SUBREDDIT_NAME = "ERSN";
-    static final String EXTRA_RETURN_SUBREDDIT_ICON_URL = "ERSIURL";
+    static final String EXTRA_RETURN_SUBREDDIT_ICON_URL = "ERSIU";
 
     private static final String NULL_ACCESS_TOKEN_STATE = "NATS";
     private static final String ACCESS_TOKEN_STATE = "ATS";
@@ -157,7 +157,7 @@ public class SearchSubredditsResultActivity extends BaseActivity implements Acti
             mFragment = new SubredditListingFragment();
             Bundle bundle = new Bundle();
             bundle.putString(SubredditListingFragment.EXTRA_QUERY, query);
-            bundle.putBoolean(SubredditListingFragment.EXTRA_IS_POSTING, true);
+            bundle.putBoolean(SubredditListingFragment.EXTRA_IS_GETTING_SUBREDDIT_INFO, true);
             bundle.putString(SubredditListingFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
             bundle.putString(SubredditListingFragment.EXTRA_ACCOUNT_NAME, mAccountName);
             mFragment.setArguments(bundle);
