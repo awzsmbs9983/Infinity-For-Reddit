@@ -4,23 +4,20 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_marginTop="8dp"
+    android:paddingTop="8dp"
     android:layout_marginBottom="8dp"
-    android:id="@+id/card_view_item_post_card_2_with_preview"
     android:clickable="true"
     android:focusable="true"
     android:background="?attr/selectableItemBackground"
     android:orientation="vertical">
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/image_wrapper_relative_layout_item_post_card_2_with_preview"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         app:cardElevation="2dp"
-        app:cardCornerRadius="8dp"
-        android:visibility="gone">
+        app:cardCornerRadius="8dp">
 
         <ml.docilealligator.infinityforreddit.customviews.AspectRatioGifImageView
             android:id="@+id/image_view_item_post_card_2_with_preview"
@@ -65,14 +62,14 @@
 
         </RelativeLayout>
 
-    </com.google.android.material.card.MaterialCardView>
+        <ImageView
+            android:id="@+id/image_view_no_preview_gallery_item_post_card_2_with_preview"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:scaleType="center"
+            android:visibility="gone" />
 
-    <ImageView
-        android:id="@+id/image_view_no_preview_gallery_item_post_card_2_with_preview"
-        android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:scaleType="center"
-        android:visibility="gone" />
+    </com.google.android.material.card.MaterialCardView>
 
     <TextView
         android:id="@+id/title_text_view_item_post_card_2_with_preview"
@@ -83,19 +80,6 @@
         android:paddingEnd="16dp"
         android:textSize="?attr/title_font_18"
         android:fontFamily="?attr/title_font_family" />
-
-    <TextView
-        android:id="@+id/content_text_view_item_post_card_2_with_preview"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:maxLines="4"
-        android:visibility="gone"
-        android:textSize="?attr/content_font_default"
-        android:fontFamily="?attr/content_font_family"
-        android:ellipsize="end" />
 
     <com.nex3z.flowlayout.FlowLayout
         android:layout_width="match_parent"
