@@ -26,11 +26,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.AppBarLayout;
-import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.r0adkll.slidr.Slidr;
 import com.r0adkll.slidr.model.SlidrInterface;
 
 import org.commonmark.ext.gfm.tables.TableBlock;
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -54,6 +55,7 @@ import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.customviews.MarkwonLinearLayoutManager;
+import ml.docilealligator.infinityforreddit.events.SwitchAccountEvent;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 
 public class FullMarkdownActivity extends BaseActivity {
@@ -66,8 +68,6 @@ public class FullMarkdownActivity extends BaseActivity {
     CoordinatorLayout coordinatorLayout;
     @BindView(R.id.appbar_layout_comment_full_markdown_activity)
     AppBarLayout appBarLayout;
-    @BindView(R.id.collapsing_toolbar_layout_comment_full_markdown_activity)
-    CollapsingToolbarLayout collapsingToolbarLayout;
     @BindView(R.id.toolbar_comment_full_markdown_activity)
     Toolbar toolbar;
     @BindView(R.id.content_markdown_view_comment_full_markdown_activity)
@@ -87,6 +87,8 @@ public class FullMarkdownActivity extends BaseActivity {
         setContentView(R.layout.activity_comment_full_markdown);
 
         ButterKnife.bind(this);
+
+        EventBus.getDefault().register(this);
 
         applyCustomTheme();
 
@@ -115,7 +117,7 @@ public class FullMarkdownActivity extends BaseActivity {
                     window.setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
                 }
                 adjustToolbar(toolbar);
-                markdownRecyclerView.setPadding(0, 0, 0, getNavBarHeight());
+                markdownRecyclerView.setPadding(markdownRecyclerView.getPaddingLeft(), 0, markdownRecyclerView.getPaddingRight(), getNavBarHeight());
             }
         }
 
@@ -276,5 +278,18 @@ public class FullMarkdownActivity extends BaseActivity {
     protected void applyCustomTheme() {
         coordinatorLayout.setBackgroundColor(mCustomThemeWrapper.getBackgroundColor());
         applyAppBarLayoutAndToolbarTheme(appBarLayout, toolbar);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        EventBus.getDefault().unregister(this);
+    }
+
+    @Subscribe
+    public void onAccountSwitchEvent(SwitchAccountEvent event) {
+        if (!getClass().getName().equals(event.excludeActivityClassName)) {
+            finish();
+        }
     }
 }
