@@ -46,6 +46,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:backgroundTint="#80000000"
+        android:visibility="gone"
         style="@style/Widget.MaterialComponents.BottomAppBar">
 
         <LinearLayout
