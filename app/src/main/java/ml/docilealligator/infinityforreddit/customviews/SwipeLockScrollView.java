@@ -12,7 +12,7 @@ import androidx.annotation.Nullable;
  * if it can be scrolled to the right. {@link SwipeLockInterface} must be set for
  * locking to work.
  */
-public class SwipeLockScrollView extends HorizontalScrollView {
+public class SwipeLockScrollView extends HorizontalScrollView implements SwipeLockView {
     @Nullable
     private SwipeLockInterface swipeLockInterface = null;
     private boolean locked = false;
@@ -29,6 +29,7 @@ public class SwipeLockScrollView extends HorizontalScrollView {
         super(context, attrs, defStyleAttr);
     }
 
+    @Override
     public void setSwipeLockInterface(@Nullable SwipeLockInterface swipeLockInterface) {
         this.swipeLockInterface = swipeLockInterface;
     }
@@ -54,8 +55,7 @@ public class SwipeLockScrollView extends HorizontalScrollView {
         if (swipeLockInterface != null) {
             int action = ev.getAction();
             if (action == MotionEvent.ACTION_UP ||
-                    action == MotionEvent.ACTION_CANCEL ||
-                    getScrollX() == 0) {
+                    action == MotionEvent.ACTION_CANCEL) {
                 // calling SlidrInterface#unlock aborts the swipe
                 // so don't call unlock if it is already unlocked
                 if (locked) {
@@ -69,10 +69,5 @@ public class SwipeLockScrollView extends HorizontalScrollView {
                 }
             }
         }
-    }
-
-    public interface SwipeLockInterface {
-        void lockSwipe();
-        void unlockSwipe();
     }
 }
