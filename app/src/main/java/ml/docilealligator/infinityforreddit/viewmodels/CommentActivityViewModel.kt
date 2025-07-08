@@ -7,25 +7,26 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import kotlinx.coroutines.launch
 import ml.docilealligator.infinityforreddit.comment.CommentDraft
+import ml.docilealligator.infinityforreddit.comment.DraftType
 import ml.docilealligator.infinityforreddit.repositories.CommentActivityRepository
 
 class CommentActivityViewModel(
     private val commentActivityRepository: CommentActivityRepository
 ): ViewModel() {
-    fun getCommentDraft(parentFullname: String): LiveData<CommentDraft> {
-        return commentActivityRepository.getCommentDraft(parentFullname)
+    fun getCommentDraft(fullname: String): LiveData<CommentDraft> {
+        return commentActivityRepository.getCommentDraft(fullname)
     }
 
-    fun saveCommentDraft(parentFullname: String, content: String, onSaved: () -> Unit) {
+    fun saveCommentDraft(fullname: String, content: String, onSaved: () -> Unit) {
         viewModelScope.launch {
-            commentActivityRepository.saveCommentDraft(parentFullname, content)
+            commentActivityRepository.saveCommentDraft(fullname, content)
             onSaved()
         }
     }
 
-    fun deleteCommentDraft(parentFullname: String, onDeleted: () -> Unit) {
+    fun deleteCommentDraft(fullname: String, onDeleted: () -> Unit) {
         viewModelScope.launch {
-            commentActivityRepository.deleteCommentDraft(parentFullname)
+            commentActivityRepository.deleteCommentDraft(fullname)
             onDeleted()
         }
     }
